@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pascal Komba - Web Developer & Data Analyst</title>
+
+<style>
+/* ---------- ROOT COLORS ---------- */
+:root {
+  --bg: linear-gradient(120deg, #160040, #2b087d, #001f54);
+  --text: #fff;
+  --header-bg: rgba(0,0,0,0.6);
+  --card-bg: rgba(255,255,255,0.12);
+  --card-hover: rgba(255,255,255,0.2);
+  --accent: #d2b3ff;
+}
+body.dark { filter: brightness(0.9); }
+
+/* ---------- GLOBAL ---------- */
+* { margin:0; padding:0; box-sizing:border-box; font-family:"Poppins", sans-serif; }
+body {
+  background: var(--bg);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+@keyframes gradientBG {
+  0% { background-position:0% 50%; }
+  50% { background-position:100% 50%; }
+  100% { background-position:0% 50%; }
+}
+
+/* ---------- HEADER ---------- */
+header {
+  width: 100%;
+  padding: 15px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--header-bg);
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+}
+
+header h2 { font-size:28px; cursor:pointer; }
+.menu-btn {
+  display:none;
+  font-size:28px;
+  cursor:pointer;
+  color:#fff;
+}
+.nav-links {
+  display:flex;
+  gap:20px;
+}
+.nav-links a {
+  color:var(--text);
+  text-decoration:none;
+  transition:.3s;
+}
+.nav-links a:hover { color: var(--accent); }
+
+/* ---------- MOBILE SIDEBAR ---------- */
+@media(max-width:768px){
+  .menu-btn { display:block; }
+  .nav-links {
+    position: fixed;
+    top:0; left:-100%;
+    height:100%;
+    width:250px;
+    flex-direction: column;
+    background: rgba(0,0,0,0.95);
+    padding-top: 80px;
+    gap:30px;
+    transition:0.4s;
+    z-index:999;
+  }
+  .nav-links.active { left:0; }
+  .nav-links a { font-size:20px; padding-left:20px; }
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap: wrap;
+  padding:100px 5% 50px;
+}
+
+.hero-text { max-width:500px; margin-bottom:20px; }
+.hero-text h1 { font-size:40px; margin-bottom:15px; }
+.hero-text p { font-size:18px; line-height:1.7; }
+
+.hero-img {
+  width:250px; height:250px;
+  border-radius:50%;
+  overflow:hidden;
+  border:5px solid transparent;
+  background: conic-gradient(#ff00ff, #00ffff, #ffff00, #ff00ff);
+  background-size: 400% 400%;
+  animation: borderAnimate 6s linear infinite;
+  margin:auto;
+}
+.hero-img img { width:100%; height:100%; object-fit:cover; border-radius:50%; }
+
+
+
+/* ---------- SECTIONS ---------- */
+.section { padding:60px 5%; text-align:center; }
+.section h2 { margin-bottom:30px; font-size:32px; }
+.skills-box, .projects-box {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+  gap:20px;
+}
+.card {
+  background: var(--card-bg);
+  padding:20px;
+  border-radius:15px;
+  backdrop-filter: blur(8px);
+  transition:.3s;
+}
+.card:hover { transform: translateY(-8px); background: var(--card-hover); }
+
+/* ---------- FOOTER ---------- */
+footer { 
+  background: rgba(0,0,0,0.5); 
+  padding:25px; 
+  text-align:center; 
+  margin-top:40px; 
+  font-size:14px; 
+}
+
+/* ---------- POPUP ---------- */
+.popup-bg {
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: rgba(0,0,0,0.7);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:2000;
+}
+.popup {
+  width:320px;
+  background:#fff;
+  color:#000;
+  padding:25px;
+  border-radius:15px;
+  text-align:center;
+  animation:pop .4s ease;
+}
+@keyframes pop { 0%{transform:scale(0.5);opacity:0;} 100%{transform:scale(1);opacity:1;} }
+.close-btn {
+  margin-top:15px;
+  background:#160040;
+  color:#fff;
+  padding:10px 20px;
+  border-radius:7px;
+  cursor:pointer;
+}
+
+/* ---------- BUTTONS NEON ---------- */
+.button-neon {
+  background:transparent;
+  color:#fff;
+  border:2px solid #d2b3ff;
+  padding:10px 20px;
+  border-radius:8px;
+  cursor:pointer;
+  transition:.3s;
+}
+.button-neon:hover {
+  box-shadow:0 0 10px #d2b3ff, 0 0 20px #d2b3ff, 0 0 30px #d2b3ff;
+}
+
+/* ---------- RESPONSIVE HERO ---------- */
+@media(max-width:600px){
+  .hero { flex-direction:column; text-align:center; }
+  .hero-text h1 { font-size:32px; }
+  .hero-text p { font-size:16px; }
+  .hero-img { order:-1; margin-bottom:20px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h2>ARTEC</h2>
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+  <nav class="nav-links" id="navLinks">
+    <a href="#home" onclick="closeMenu()">Home</a>
+    <a href="#skills" onclick="closeMenu()">Skills</a>
+    <a href="#projects" onclick="closeMenu()">Projects</a>
+    <a href="#contact" onclick="closeMenu()">Contact</a>
+    <a href="#" onclick="openPopup()">More</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-img">
+    <img src="company.jpg" alt="Profile">
+  </div>
+  <div class="hero-text">
+    <h1>Hi, I'm Pascal Komba</h1>
+    <p>I am a web Development and Data analytics profesional, specializing in building robust, secure, and full database intergrated system.</p>
+    <button class="button-neon" onclick="openPopup()">More Info</button>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <h2>My Skills</h2>
+  <div class="skills-box">
+    <div class="card">✔ PHP Backend Expert</div>
+    <div class="card">✔ SQL Database Structuring</div>
+    <div class="card">✔ API Integration</div>
+    <div class="card">✔ JavaScript & AJAX</div>
+    <div class="card">✔ Responsive Website Design</div>
+    <div class="card">✔ Data Analytics (Python, SQL, Excel, Power BI)</div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <h2>Projects</h2>
+  <div class="projects-box">
+    <div class="card">Project 1: Login System</div>
+    <div class="card">Project 2: Inventory Management</div>
+    <div class="card">Project 3: Booking System</div>
+    <div class="card">Project 4: Real Estate Website</div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <h2>Contact Me</h2>
+  <p>Email: <strong>artec367@gmail.com</strong></p>
+  <p>WhatsApp: <strong>+255 713-621-978</strong></p>
+  <p>Instagramk: <a href="#"><strong style="color: white;">Artec_Tz</strong></a></p>
+  <p>facebook: <a href="#"><strong style="color: white;">Artec Tz</strong></a></p>
+</section>
+
+<footer>
+  © 2025 Pascal Komba | All Rights Reserved
+</footer>
+
+<!-- POPUP -->
+<div class="popup-bg" id="popup-bg">
+  <div class="popup">
+    <h3>Extra Info</h3>
+    <p>Pascal komba is a CEO and founder of company called artec.</p>
+  </br>
+    <p>pascal komba he is born in 2005. </p>
+    </br>
+    <p>he finish secondary school in 2021.</p>
+    </br>
+    <p>he finish is education in DIT university.</p>
+
+    <button class="close-btn" onclick="closePopup()">Close</button>
+  </div>
+</div>
+
+<script>
+function openPopup(){ document.getElementById('popup-bg').style.display='flex'; }
+function closePopup(){ document.getElementById('popup-bg').style.display='none'; }
+
+function toggleMenu(){ document.getElementById('navLinks').classList.toggle('active'); }
+function closeMenu(){ document.getElementById('navLinks').classList.remove('active'); }
+</script>
+
+</body>
+</html>
